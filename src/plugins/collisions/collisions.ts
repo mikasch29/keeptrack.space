@@ -218,6 +218,11 @@ export class Collisions extends KeepTrackPlugin {
     if (this.isFetching_) {
       return;
     }
+    if (!settingsManager.apiServer && !settingsManager.apiKey) {
+      this.refreshEmptyState_();
+
+      return;
+    }
     this.isFetching_ = true;
 
     apiFetch(this.collisionDataSrc_)

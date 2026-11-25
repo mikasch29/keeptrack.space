@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { reporter } from './lib/reporter';
 import { generateCrossLocaleFile } from './utils/generate-cross-locale';
 import { mergeAllLocales } from './utils/generate-translation-json';
@@ -15,12 +16,7 @@ reporter.phase(
  * Assuming your JSON is in "../locales/en/translation.json"
  * and you want to output to "./src/locales/keys.ts"
  */
-let __dirname = path.dirname(new URL(import.meta.url).pathname).replace(/^\/+/u, '');
-
-// POSIX paths need their leading slash restored; Windows paths (C:/...) do not
-if (!(/^[a-zA-Z]:/u).test(__dirname)) {
-  __dirname = `/${__dirname}`;
-}
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 reporter.phase(
   'Cross-locale table',

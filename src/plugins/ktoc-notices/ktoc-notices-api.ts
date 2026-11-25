@@ -121,6 +121,10 @@ export const buildKtocNoticesUrl = (query: KtocNoticeQuery = {}): string => {
  * so a missing key is reported by the server (401), not guessed here.
  */
 export const fetchKtocNotices = async (query: KtocNoticeQuery = {}, signal?: AbortSignal): Promise<KtocFetchResult> => {
+  if (!settingsManager.apiServer) {
+    return { ok: false, failure: 'network' };
+  }
+
   const headers: Record<string, string> = { Accept: 'application/json' };
   const apiKey = settingsManager.apiKey;
 

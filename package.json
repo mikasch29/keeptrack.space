@@ -35,6 +35,7 @@
   ],
   "scripts": {
     "setenv": "tsx ./build/set-env.ts",
+    "update-catalog": "node scripts/update-catalog.mjs",
     "prebuild": "tsx ./build/get-submodules.ts && tsx ./scripts/plugin/index.ts sync --skip-locales && tsx ./build/generate-translation.ts",
     "build": "tsx ./build/build-manager.ts production --skip-locales",
     "build:pro": "tsx ./scripts/plugin/index.ts sync --skip-locales && tsx ./build/generate-translation.ts && tsx ./build/build-manager.ts production --profile=pro --skip-locales",

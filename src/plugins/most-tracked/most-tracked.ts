@@ -273,8 +273,8 @@ export class MostTracked extends KeepTrackPlugin {
    * the plugin unavailable without a toast, as agreed in #1463.
    */
   protected async fetchData_(): Promise<void> {
-    // Embedded views and offline builds never fetch; the embed profile also disables the plugin.
-    if (this.isFetching_ || this.isUnavailable_ || settingsManager.isEmbedMode || settingsManager.offlineMode) {
+    // Embedded views, offline builds, and standalone builds without an API server never fetch.
+    if (this.isFetching_ || this.isUnavailable_ || settingsManager.isEmbedMode || settingsManager.offlineMode || (!settingsManager.apiServer && !settingsManager.apiKey)) {
       return;
     }
 

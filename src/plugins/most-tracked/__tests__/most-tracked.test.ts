@@ -192,6 +192,7 @@ describe('MostTracked fetching and rendering', () => {
     ServiceLocator.getCatalogManager().sccIndex = { 5: 0 };
     settingsManager.isEmbedMode = false;
     settingsManager.offlineMode = false;
+    settingsManager.apiServer = 'https://api.keeptrack.space';
     fetchMock = vi.fn().mockResolvedValue(okResponse(payload));
     vi.stubGlobal('fetch', fetchMock);
   });

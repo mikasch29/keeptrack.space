@@ -136,7 +136,7 @@ describe('service worker catalog caching', () => {
 
     w.handlers.install({ waitUntil: (p: Promise<unknown>) => (done = p) });
     await done;
-    expect(w.store.get('https://api.keeptrack.space/v4/sats/brief')?.headers.get('x-kt-cached-at')).toBeTruthy();
+    expect(w.store.get('https://app.keeptrack.space/tle/tle.json')?.headers.get('x-kt-cached-at')).toBeTruthy();
     expect(w.store.has('https://r2.keeptrack.space/data/star-catalog.json')).toBe(true);
   });
 });

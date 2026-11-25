@@ -60,6 +60,7 @@ const mockCollisionData: CollisionEvent[] = [
 describe('Collisions_class', () => {
   beforeEach(() => {
     setupStandardEnvironment();
+    settingsManager.apiServer = 'https://api.keeptrack.space';
     // Mock fetch for collision data
     global.fetch = vi.fn(() =>
       Promise.resolve({
@@ -130,6 +131,7 @@ describe('Collisions_class', () => {
       const plugin = new Collisions();
 
       websiteInit(plugin);
+      settingsManager.apiServer = 'https://api.keeptrack.space';
       plugin['isMenuButtonActive'] = true;
       plugin['isLoggedIn_'] = true;
 
@@ -171,6 +173,7 @@ describe('Collisions_class', () => {
       const plugin = new Collisions();
 
       websiteInit(plugin);
+      settingsManager.apiServer = 'https://api.keeptrack.space';
       plugin['isMenuButtonActive'] = true;
       plugin['isLoggedIn_'] = true;
 
@@ -196,6 +199,7 @@ describe('Collisions_class', () => {
       const plugin = new Collisions();
 
       websiteInit(plugin);
+      settingsManager.apiServer = 'https://api.keeptrack.space';
       plugin['isMenuButtonActive'] = true;
       plugin['isLoggedIn_'] = true;
       plugin['collisionList_'] = mockCollisionData;
@@ -315,9 +319,11 @@ describe('Collisions behavior', () => {
 
   beforeEach(() => {
     setupStandardEnvironment();
+    settingsManager.apiServer = 'https://api.keeptrack.space';
     global.fetch = vi.fn(() => Promise.resolve({ json: () => Promise.resolve(mockCollisionData) })) as Mock;
     plugin = new Collisions();
     websiteInit(plugin);
+    settingsManager.apiServer = 'https://api.keeptrack.space';
   });
 
   afterEach(() => {

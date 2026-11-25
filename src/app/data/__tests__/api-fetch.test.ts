@@ -7,6 +7,7 @@ describe('apiFetch', () => {
   const mockFetch = globalThis.fetch as ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
+    settingsManager.apiServer = 'https://api.keeptrack.space';
     settingsManager.apiKey = '';
     resetApiKeyWarning();
     mockFetch.mockClear();
@@ -128,6 +129,20 @@ describe('apiFetch', () => {
       const response = await apiFetch('https://api.keeptrack.space/v4/sats/brief');
 
       expect(response.status).toBe(401);
+    });
+
+    it('should intercept api.keeptrack.space calls in standalone mode without calling fetch or showing toast', async () => {
+      settingsManager.apiServer = '';
+      settingsManager.apiKey = '';
+      if (window.settingsManager) {
+        window.settingsManager.apiServer = '';
+      }
+
+      const response = await apiFetch('https://api.keeptrack.space/v4/sats/brief');
+
+      expect(mockFetch).not.toHaveBeenCalled();
+      expect(errorManagerInstance.warnToast).not.toHaveBeenCalled();
+      expect(response.status).toBe(503);
     });
   });
 });

@@ -30,7 +30,7 @@ export class DataSettings {
      *
      * It can be loaded from a local file or a remote source
      */
-    tle: 'https://api.keeptrack.space/v4/sats/brief',
+    tle: 'tle/tle.json',
     /** url for an external TLE source */
     externalTLEs: '',
     /**
@@ -39,8 +39,8 @@ export class DataSettings {
      * When set to `false`, the system may use internal or other sources of TLE data.
      */
     externalTLEsOnly: false,
-    tleDebris: 'https://app.keeptrack.space/tle/TLEdebris.json',
-    vimpel: 'https://api.keeptrack.space/v4/r2/vimpel.json',
+    tleDebris: '',
+    vimpel: 'tle/vimpel.json',
     stars: 'https://r2.keeptrack.space/data/star-catalog.json',
     constellations: 'https://r2.keeptrack.space/data/constellations.json',
     covariance: 'https://r2.keeptrack.space/data/covariance.json',
@@ -53,15 +53,15 @@ export class DataSettings {
      * served from `public/data/`, or anywhere reachable via fetch.
      */
     vmagDatabase: '',
-    satDetail: 'https://api.keeptrack.space/v4/sat/',
+    satDetail: '',
     /** This determines if tle source is loaded to supplement externalTLEs  */
     isSupplementExternal: false,
   };
 
   // Servers
-  apiServer = 'https://api.keeptrack.space';
-  telemetryServer = 'https://telemetry.keeptrack.space/api/telemetry';
-  userServer = 'https://user.keeptrack.space';
+  apiServer = '';
+  telemetryServer = '';
+  userServer = '';
 
   /**
    * API key for authenticating requests to api.keeptrack.space.
@@ -89,7 +89,7 @@ export class DataSettings {
   /*
    * Enables the new JSC Vimpel catalog
    */
-  isEnableJscCatalog = true;
+  isEnableJscCatalog = false;
 
   // Site Data
   /**

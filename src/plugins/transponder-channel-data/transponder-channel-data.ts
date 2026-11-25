@@ -371,6 +371,9 @@ export class TransponderChannelData extends KeepTrackPlugin {
   }
 
   private async fetchChannelsForName_(name: string, signal?: AbortSignal): Promise<ChannelInfo[] | null> {
+    if (!settingsManager.apiServer && !settingsManager.apiKey) {
+      return null;
+    }
     try {
       const resp = await apiFetch(`https://api.keeptrack.space/v4/channels/${encodeURIComponent(name)}`, { signal });
 

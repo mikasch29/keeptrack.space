@@ -20,6 +20,7 @@
 // Settings Manager Overrides
 const settingsOverride = {
   isEnableJscCatalog: false,
+  isDisableTelemetry: true,
   isAutoStart: true,
 };
 

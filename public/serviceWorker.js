@@ -34,7 +34,7 @@ const PRECACHE_SHELL = ['/', '/manifest.webmanifest'];
 
 // Catalog files precached on install, best effort (a failure must not block the install).
 const PRECACHE_CATALOG = [
-  'https://api.keeptrack.space/v4/sats/brief',
+  'tle/tle.json',
   'https://r2.keeptrack.space/data/star-catalog.json',
   'https://r2.keeptrack.space/data/constellations.json',
   'https://r2.keeptrack.space/data/orgs.json',
@@ -60,6 +60,9 @@ function isCatalogRequest(url, request) {
   }
   if (url.hostname === 'r2.keeptrack.space') {
     return url.pathname.startsWith('/data/');
+  }
+  if (url.origin === self.location.origin && url.pathname.includes('/tle/')) {
+    return true;
   }
   if (url.hostname === 'app.keeptrack.space') {
     return url.pathname.startsWith('/tle/');
@@ -110,15 +113,17 @@ function notifyCatalogFromCache(cached) {
 
 function precacheCatalog(cache) {
   return Promise.allSettled(
-    PRECACHE_CATALOG.map((href) =>
-      fetchWithTimeout(new Request(href), 15000).then((response) => {
+    PRECACHE_CATALOG.map((href) => {
+      const resolved = new URL(href, self.location.href || self.location.origin).href;
+
+      return fetchWithTimeout(new Request(resolved), 15000).then((response) => {
         if (!isStorableCatalogResponse(response)) {
           return undefined;
         }
 
-        return stampResponse(response, Date.now()).then((stamped) => cache.put(href, stamped));
-      }),
-    ),
+        return stampResponse(response, Date.now()).then((stamped) => cache.put(resolved, stamped));
+      });
+    }),
   );
 }
 

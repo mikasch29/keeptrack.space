@@ -928,6 +928,9 @@ export class Reentries extends KeepTrackPlugin {
 
   /** Fetches mass/size for one object and merges any missing fields onto it. Resolves true when something changed. */
   protected static async fetchTipDetail_(sat: Satellite): Promise<boolean> {
+    if (!settingsManager.dataSources.satDetail) {
+      return false;
+    }
     try {
       const response = await apiFetch(`${settingsManager.dataSources.satDetail}${sat.sccNum}`);
 

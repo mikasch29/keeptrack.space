@@ -56,6 +56,12 @@ class SatDetailDataService {
    * Safe to call multiple times — skips if already fetched or in-flight.
    */
   async fetchSatDetail(sat: Satellite): Promise<void> {
+    const settingsManager = window.settingsManager;
+
+    if (!settingsManager.dataSources.satDetail) {
+      return;
+    }
+
     // Analyst objects (maneuver clones, created satellites) have no catalog record
     if (typeof sat.derivedFromSccNum === 'string' || this.hasDetail(sat) || this.inflight_.has(sat.sccNum)) {
       return;
@@ -64,7 +70,6 @@ class SatDetailDataService {
     this.inflight_.add(sat.sccNum);
 
     try {
-      const settingsManager = window.settingsManager;
       const url = `${settingsManager.dataSources.satDetail}${sat.sccNum}`;
       const response = await apiFetch(url);
 

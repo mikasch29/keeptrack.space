@@ -32,6 +32,7 @@ const mockChannelData = [
 describe('TransponderChannelData_class', () => {
   beforeEach(() => {
     setupStandardEnvironment();
+    settingsManager.apiServer = 'https://api.keeptrack.space';
     global.fetch = vi.fn(() =>
       Promise.resolve({
         ok: true,
@@ -216,6 +217,7 @@ describe('TransponderChannelData_class', () => {
       const plugin = new TransponderChannelData();
 
       websiteInit(plugin);
+      settingsManager.apiServer = 'https://api.keeptrack.space';
       plugin['isMenuButtonActive'] = true;
 
       const mockSat = {
@@ -237,6 +239,7 @@ describe('TransponderChannelData_class', () => {
       const plugin = new TransponderChannelData();
 
       websiteInit(plugin);
+      settingsManager.apiServer = 'https://api.keeptrack.space';
 
       const mockSat = {
         id: 0,
@@ -256,7 +259,10 @@ describe('TransponderChannelData_class', () => {
 });
 
 describe('channel request identity regression', () => {
-  beforeEach(() => setupStandardEnvironment());
+  beforeEach(() => {
+    setupStandardEnvironment();
+    settingsManager.apiServer = 'https://api.keeptrack.space';
+  });
   afterEach(() => vi.restoreAllMocks());
 
   it.each([
@@ -266,6 +272,7 @@ describe('channel request identity regression', () => {
   ])('keeps newest A for A/B/A completion order %j', async (first, second, third) => {
     const plugin = new TransponderChannelData();
     websiteInit(plugin);
+    settingsManager.apiServer = 'https://api.keeptrack.space';
     const aSat = { id: 1, name: 'ABS2', altName: '', isSatellite: () => true };
     const bSat = { ...aSat, id: 2, name: 'ABS2A' };
     let selected = aSat;
@@ -291,6 +298,7 @@ describe('channel request identity regression', () => {
   it('keeps B after late A and stale rejection; clears on close and unsupported selection', async () => {
     const plugin = new TransponderChannelData();
     websiteInit(plugin);
+    settingsManager.apiServer = 'https://api.keeptrack.space';
     let selected = { id: 1, name: 'ABS2', altName: '', isSatellite: () => true };
     const { PluginRegistry } = await import('@app/engine/core/plugin-registry');
     vi.spyOn(PluginRegistry, 'getPlugin').mockImplementation(() => ({ primarySatObj: selected }) as never);
@@ -320,6 +328,7 @@ describe('channel request identity regression', () => {
   it('offers retry after a failed request and restores export after recovery', async () => {
     const plugin = new TransponderChannelData();
     websiteInit(plugin);
+    settingsManager.apiServer = 'https://api.keeptrack.space';
     const selected = { id: 1, name: 'ABS2', altName: '', isSatellite: () => true };
     const { PluginRegistry } = await import('@app/engine/core/plugin-registry');
     vi.spyOn(PluginRegistry, 'getPlugin').mockImplementation(() => ({ primarySatObj: selected }) as never);

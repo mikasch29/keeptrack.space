@@ -26,7 +26,16 @@ export const apiFetch = async (input: RequestInfo | URL, init?: RequestInit): Pr
   }
 
   const apiKey = settingsManager?.apiKey;
+  const apiServer = settingsManager?.apiServer || (typeof window !== 'undefined' ? window.settingsManager?.apiServer : '');
   let response: Response;
+
+  if (url.includes('api.keeptrack.space') && !apiKey && !apiServer) {
+    return new Response('{}', {
+      status: 503,
+      statusText: 'KeepTrack API disabled in standalone mode',
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
 
   if (apiKey && url.includes('api.keeptrack.space')) {
     const headers = new Headers(init?.headers);
