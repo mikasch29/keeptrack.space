@@ -26,6 +26,11 @@ const satWith = (sccNum: string): Satellite => {
 };
 
 describe('SatDetailDataService', () => {
+  beforeEach(() => {
+    window.settingsManager.apiServer = 'https://api.keeptrack.space';
+    window.settingsManager.dataSources.satDetail = 'https://api.keeptrack.space/v4/sat/';
+  });
+
   afterEach(() => vi.restoreAllMocks());
 
   describe('hasDetail', () => {

@@ -639,6 +639,8 @@ describe('Reentries_class', () => {
       const plugin = new Reentries();
 
       websiteInit(plugin);
+      settingsManager.apiServer = 'https://api.keeptrack.space';
+      settingsManager.dataSources.satDetail = 'https://api.keeptrack.space/v4/sat/';
       const sat = { id: 5, sccNum: '58435', eccentricity: 0.001, ageOfElset: () => 5.6, toClassicalElements: () => ({ trueAnomaly: 0 }), rcs: '10' } as any;
 
       vi.spyOn(ServiceLocator.getCatalogManager(), 'sccNum2Sat').mockReturnValue(sat);

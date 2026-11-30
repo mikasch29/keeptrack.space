@@ -20,6 +20,7 @@ import { vi } from 'vitest';
 describe('FilterMenuPlugin_class', () => {
   beforeEach(() => {
     setupStandardEnvironment([TopMenu]);
+    settingsManager.isEnableJscCatalog = true;
   });
 
   afterEach(() => {
